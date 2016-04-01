@@ -3,9 +3,9 @@ This guide describes how to build and run the SDL Core project for the Automotiv
 
 ## Building AGL for QEMU x86_64 (Linux Machine or VM)
 
-This section primarily taken from the “Getting Started with AGL” page on the AGL wiki: https://wiki.automotivelinux.org/agl-distro/source-code
+This section primarily taken from the [Getting Started with AGL](https://wiki.automotivelinux.org/agl-distro/source-code) page on the AGL wiki.
 
-Install Dependencies (for Ubuntu. If you are using another linux platform see: http://iot.bzh/download/public/2016/sdk/AGL-Kickstart-on-Renesas-Porter-board.pdf)
+Install Dependencies (for Ubuntu. If you are using another linux platform see [this guide](http://iot.bzh/download/public/2016/sdk/AGL-Kickstart-on-Renesas-Porter-board.pdf))
 ```bash
 sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm cpio curl
 ```
@@ -39,7 +39,7 @@ bitbake agl-demo-platform
 ```
 **NOTE:** This takes up a very significant amount of space on your machine (around 60GB), and will take several hours to complete 
 
-For more details on building and running AGL on your machine (including instructions on how to install it on the Renesas Porter board), go to https://git.automotivelinux.org/gerrit/gitweb?p=AGL/meta-agl.git;a=blob_plain;f=README.md;hb=HEAD
+For more details on building and running AGL on your machine (including instructions on how to install it on the Renesas Porter board), read [the meta-agl README](https://git.automotivelinux.org/gerrit/gitweb?p=AGL/meta-agl.git;a=blob_plain;f=README.md;hb=HEAD)
 
 
 ## Compiling SDL for AGL
@@ -128,6 +128,4 @@ Back in the emulator terminal
     * Or you can use `echo PRETTY_HOSTNAME=SYNC > /etc/machine-info` to permanently change it
 * Pair the device using bluetoothctl: https://wiki.gentoo.org/wiki/Bluetooth#BlueZ_5
 
-**NOTE:** I modified the runqemu-internal script: Line 620 “PATH=$OECORE_NATIVE_SYSROOT/usr/bin:$PATH” to “PATH=$PATH:$OECORE_NATIVE_SYSROOT/usr/bin”, so that it would default to the local version of QEMU, this allows the script to be used with host USB support, which is not included in the QEMU version generated/included by poky
-
-They’re working on it: https://bugzilla.yoctoproject.org/show_bug.cgi?id=7459#c1
+**NOTE:** I modified the runqemu-internal script: Line 620 “PATH=$OECORE_NATIVE_SYSROOT/usr/bin:$PATH” to “PATH=$PATH:$OECORE_NATIVE_SYSROOT/usr/bin”, so that it would default to the local version of QEMU, this allows the script to be used with host USB support, which is not included in the QEMU version generated/included by poky ([They’re working on it.](https://bugzilla.yoctoproject.org/show_bug.cgi?id=7459#c1))
