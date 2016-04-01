@@ -1,5 +1,3 @@
-# Building SDL for Automotive Grade Linux
-
 This guide describes how to build and run the SDL Core project for the Automotive Grade Linux demo platform.
 
 
