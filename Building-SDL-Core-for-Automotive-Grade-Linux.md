@@ -68,13 +68,13 @@ Edit the local.conf to support native compilation
 Build the AGL demo platform
 * Run `bitbake agl-demo-platform`
 * The max_user_watches field of inotify might need to be expanded in order to complete the build (the default value is 8192)
-* sysctl -n -w fs.inotify.max_user_watches=16384 (Temporarily)
-* Add fs.inotify.max_user_watches = 16384 to /etc/sysctl.conf and run sudo sysctl -p (Permanently)
+    * sysctl -n -w fs.inotify.max_user_watches=16384 (Temporarily)
+    * Add fs.inotify.max_user_watches = 16384 to /etc/sysctl.conf and run sudo sysctl -p (Permanently)
 
 Resize the emulator disk
 * Run `e2fsck -f agl-demo-platform-qemux86-64.ext4 && resize2fs agl-demo-platform-qemux86-64.ext4 4G`
 * If your system has VT support, you can add the “kvm” option to the runqemu script in order to make the emulator significantly faster
-* To enable VT support in VMWare Fusion go to Settings/Processors & Memory/Advanced Options and check the “Enable hypervisor applications in this virtual machine” option
+     * To enable VT support in VMWare Fusion go to Settings/Processors & Memory/Advanced Options and check the “Enable hypervisor applications in this virtual machine” option
 
 **Note:** for some reason it appears that the usb device must be added to the emulator without kvm before adding it to the emulator with kvm, otherwise it will glitch and not be able to add the device, not certain why...
 
@@ -122,9 +122,10 @@ Setting up bluetooth
 * Run `usb_add host:xxxx:xxxx`, where xxxx:xxxx is the ID of the bluetooth device
 
 Back in the emulator terminal
-* Run `hciconfig hci0 up` to power on the bluetooth
-* Some apps, like Spotify, search specifically for devices named “SYNC”, so to temporarily change the name of the device you can use `hciconfig hci0 name SYNC`
-* Or you can use `echo PRETTY_HOSTNAME=SYNC > /etc/machine-info` to permanently change it
+* Run `hciconfig hci0 up` to power on the bluetooth adapter
+* Some apps, like Spotify, search specifically for devices named “SYNC” 
+    * To temporarily change the name of the device you can use `hciconfig hci0 name SYNC`
+    * Or you can use `echo PRETTY_HOSTNAME=SYNC > /etc/machine-info` to permanently change it
 * Pair the device using bluetoothctl: https://wiki.gentoo.org/wiki/Bluetooth#BlueZ_5
 
 **NOTE:** I modified the runqemu-internal script: Line 620 “PATH=$OECORE_NATIVE_SYSROOT/usr/bin:$PATH” to “PATH=$PATH:$OECORE_NATIVE_SYSROOT/usr/bin”, so that it would default to the local version of QEMU, this allows the script to be used with host USB support, which is not included in the QEMU version generated/included by poky
