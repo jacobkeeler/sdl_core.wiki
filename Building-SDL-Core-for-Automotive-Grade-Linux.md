@@ -44,7 +44,7 @@ For more details on building and running AGL on your machine (including instruct
 
 ## Compiling SDL for AGL
 
-SDL Core can either be cross-compiled on your host machine () or natively in the AGL emulator
+SDL Core can either be cross-compiled on your host machine or natively in the AGL emulator
 
 ### Cross-Compiling SDL [WIP]
 Setting up the Cross-Compilation environment
