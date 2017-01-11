@@ -44,22 +44,7 @@ For more details on building and running AGL on your machine (including instruct
 
 ## Compiling SDL for AGL
 
-SDL Core can either be cross-compiled on your host machine or natively in the AGL emulator
-
-### Cross-Compiling SDL [WIP]
-Setting up the Cross-Compilation environment
-```bash
-cd $AGL_HOME/build/tmp
-. environment-setup-poky-linux
-```
-Compile SDL using the provided toolchain
-```bash
-cd $SDL_BUILD_DIR
-cmake -DCMAKE_TOOLCHAIN_FILE=$SDL_CORE_DIR/toolchain-yocto.cmake $SDL_CORE_DIR
-make install
-```
-
-### Compiling directly in the emulator
+### Compiling directly in QEMU
 Edit the local.conf to support native compilation
 * EXTRA_IMAGE_FEATURES = “tools-sdk”
 * IMAGE_INSTALL_append = “ cmake python-argparse”
